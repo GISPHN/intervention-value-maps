@@ -1,0 +1,18 @@
+inhabited cells 11344 | population (sum of cells) 1323451
+
+[preschool children, < 1 year at residence] estimate total 3004; sum of lower bounds 21; sum of upper bounds 38973
+  median width/estimate (cells with estimate >= 1) 11.38; share of cells with width >= estimate 0.998
+  cells in suppression groups 5076
+  municipal sum(width)/sum(estimate): max 29447 37.97 | min 29453 7.03 (municipality codes)
+
+[residents aged 40-74] estimate total 632020; sum of lower bounds 189835; sum of upper bounds 885717
+  median width/estimate (cells with estimate >= 1) 1.18; share of cells with width >= estimate 0.703
+  cells in suppression groups 5076
+  municipal sum(width)/sum(estimate): max 29447 1.72 | min 29427 0.95 (municipality codes)
+
+[residents aged >= 75 living alone] estimate total 36233; sum of lower bounds 549; sum of upper bounds 76669
+  median width/estimate (cells with estimate >= 1) 1.97; share of cells with width >= estimate 0.975
+  cells in suppression groups 5076
+  municipal sum(width)/sum(estimate): max 29447 3.9 | min 29425 1.9 (municipality codes)
+
+municipal share of 40-64 among 20-64: prefecture 0.642 | range 0.584 - 0.761

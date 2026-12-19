@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this archive."
+title: "Code and data for: From risk maps to intervention-value maps for public health nursing"
+version: 1.0.0
+doi: 10.5281/zenodo.25402023
+repository-code: "https://github.com/GISPHN/intervention-value-maps"
+license: MIT
+authors:
+  - family-names: Horiike
+    given-names: Ryo
+    orcid: "https://orcid.org/0000-0001-9126-3727"
+    affiliation: "Nara Medical University"
+  - family-names: Itatani
+    given-names: Tomoya
+    orcid: "https://orcid.org/0000-0003-1359-2909"
+    affiliation: "University of Miyazaki"
+  - family-names: Nakai
+    given-names: Hisao
+    orcid: "https://orcid.org/0000-0001-9633-0255"
+    affiliation: "University of Kochi"
