@@ -2,7 +2,7 @@
 
 Compares Poisson regression, an MLP, an MLP with spatial-lag features and a GraphSAGE GNN, all trained on the
 Poisson likelihood of municipal totals, under three training settings, plus a ceiling model trained on cell counts.
-All parameters of the synthetic prefectures were set by the authors (not estimates for Nara Prefecture).
+All parameters of the synthetic prefectures were set by the author (not estimates for Nara Prefecture).
 Outputs: data/derived/synthetic_disaggregation_rows.csv (one row per replicate x condition x method),
          data/derived/synthetic_disaggregation_summary.csv
 Requires: numpy, scipy, pandas, torch (CPU). Runtime: tens of minutes on 2 CPU threads.

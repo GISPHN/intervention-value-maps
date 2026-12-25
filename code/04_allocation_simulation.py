@@ -1,7 +1,7 @@
 """Study 3: allocating public health nurse (PHN) contact time in synthetic Nara-like prefectures.
 
 Uses the synthetic prefectures of Study 1 (same generator) with residents aged >= 65 as the target population.
-Assumptions (set by the authors; not data):
+Assumptions (set by the author; not data):
   - one-year risk of an adverse outcome in cell i = 0.20 x true relative risk
   - existing support (coverage) follows PHNs' perceived need:
       perceived = sqrt(1 - v) * z(true log RR) + sqrt(v) * m,
