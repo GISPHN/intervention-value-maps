@@ -1,0 +1,33 @@
+inhabited cells 1163775 | population (sum of cells) 126146099 | municipal units 1891
+cells assigned to the nearest municipality 8259
+cells in suppression groups 565881 (0.486); population in them 10123867
+municipal units by type {'town_village': 925, 'city': 772, 'ward': 194}
+
+[preschool children, < 1 year at residence] estimate total 392874; sum of lower bounds 1263; sum of upper bounds 4398710
+  cells: median width/estimate (estimate >= 1) 10.68; share with width >= estimate 0.999
+  municipal sum(width)/sum(estimate): min/p10/p25/median/p75/p90/max [2.67, 9.51, 10.83, 12.25, 14.29, 16.68, 61.35]
+    ward: n 194, median 11.40, IQR 10.24-12.40
+    city: n 772, median 11.89, IQR 10.81-13.10
+    town_village: n 924, median 13.47, IQR 11.09-16.03
+  Spearman: ratio vs population per inhabited cell -0.33; ratio vs share of population in suppressed groups 0.32
+  Nara municipalities: median 14.29; national percentile of Nara median 0.75
+
+[residents aged 40-74] estimate total 58637391; sum of lower bounds 16043624; sum of upper bounds 85808329
+  cells: median width/estimate (estimate >= 1) 1.28; share with width >= estimate 0.761
+  municipal sum(width)/sum(estimate): min/p10/p25/median/p75/p90/max [0.75, 1.03, 1.09, 1.15, 1.24, 1.34, 2.01]
+    ward: n 194, median 1.23, IQR 1.15-1.33
+    city: n 772, median 1.14, IQR 1.08-1.20
+    town_village: n 925, median 1.16, IQR 1.08-1.27
+  Spearman: ratio vs population per inhabited cell -0.10; ratio vs share of population in suppressed groups 0.12
+  Nara municipalities: median 1.09; national percentile of Nara median 0.27
+
+[residents aged >= 75 living alone] estimate total 3440812; sum of lower bounds 76198; sum of upper bounds 7282353
+  cells: median width/estimate (estimate >= 1) 1.97; share with width >= estimate 0.968
+  municipal sum(width)/sum(estimate): min/p10/p25/median/p75/p90/max [1.52, 1.93, 2.06, 2.31, 2.66, 3.15, 10.12]
+    ward: n 194, median 1.94, IQR 1.88-2.01
+    city: n 772, median 2.19, IQR 2.04-2.40
+    town_village: n 925, median 2.58, IQR 2.28-2.96
+  Spearman: ratio vs population per inhabited cell -0.88; ratio vs share of population in suppressed groups 0.87
+  Nara municipalities: median 2.24; national percentile of Nara median 0.44
+
+share of 40-64 among 20-64 by municipality: national range 0.393 - 0.794

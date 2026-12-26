@@ -151,3 +151,59 @@ fig.text(0.01, 0.01, "Synthetic prefecture (1.32 million residents). Bars: mean 
          fontsize=5.0, color=INK2)
 save(fig, "Figure3")
 print("figures written to", OUT)
+
+# ---------------------------------------------------------------- Figure 4: national identification widths by municipality
+import geopandas as gpd
+from scipy.stats import spearmanr
+mu = pd.read_csv(os.path.join(DER, "national_identification_municipal.csv"), dtype={"muni_code": str})
+shp = gpd.read_file(os.path.join(DER, "national_municipalities_simplified.gpkg")).merge(mu, on="muni_code", how="left")
+fig = plt.figure(figsize=(16 / 2.54, 11.5 / 2.54), dpi=300)
+# A: map of the ratio for older adults living alone
+ORB = [0, 1.75, 2.0, 2.25, 2.5, 3.0, 4.0, 1e9]; ORL = ["<1.75", "1.75–2", "2–2.25", "2.25–2.5", "2.5–3", "3–4", "4+"]
+cmap = ListedColormap(ORANGES); norm = BoundaryNorm(ORB, len(ORANGES))
+main = shp[~shp.muni_code.str.startswith("47")]; oki = shp[shp.muni_code.str.startswith("47")]
+axm = fig.add_axes([0.0, 0.10, 0.52, 0.80])
+for d_, ax_ in ((main, axm),):
+    d_.plot(ax=ax_, column="old_ratio", cmap=cmap, norm=norm, linewidth=0, edgecolor="none", missing_kwds={"color": "#efefef"})
+axm.set_xlim(128.5, 146.2); axm.set_ylim(30.0, 45.8); axm.set_aspect(1 / np.cos(np.deg2rad(37))); axm.set_axis_off(); axm.set_xlabel(''); axm.set_ylabel('')
+axo = fig.add_axes([0.02, 0.66, 0.17, 0.2])
+oki.plot(ax=axo, column="old_ratio", cmap=cmap, norm=norm, linewidth=0, edgecolor="none")
+axo.set_xlim(122.8, 131.4); axo.set_ylim(24.0, 28.0); axo.set_aspect(1 / np.cos(np.deg2rad(26))); axo.set_xticks([]); axo.set_yticks([]); axo.set_xlabel(''); axo.set_ylabel('')
+for sp in axo.spines.values(): sp.set_color(LGRAY); sp.set_linewidth(0.5)
+axo.text(0.03, 0.05, "Okinawa", transform=axo.transAxes, fontsize=4.8, color=INK2)
+lax = fig.add_axes([0.05, 0.05, 0.44, 0.03])
+for i, c in enumerate(ORANGES):
+    lax.add_patch(plt.Rectangle((i, 0), 0.94, 1, color=c)); lax.text(i + 0.47, -0.45, ORL[i], ha="center", va="top", fontsize=4.8, color=INK2)
+lax.set_xlim(0, len(ORANGES)); lax.set_ylim(-2.4, 1); lax.set_axis_off()
+fig.text(0.005, 0.955, "A  Older adults living alone: identification width / estimate, by municipality", fontsize=6.8, fontweight="bold", color=INK)
+# B: ratio vs population per inhabited cell
+TY = [("ward", "Wards (designated cities, Tokyo)", BLUE), ("city", "Cities", ORANGE), ("town_village", "Towns and villages", AQUA)]
+axb = fig.add_axes([0.62, 0.58, 0.35, 0.34])
+for t, lab, col in TY:
+    s = mu[mu["type"] == t]
+    axb.scatter(s.pop_per_cell, s.old_ratio, s=2.5, color=col, alpha=0.55, lw=0, label=lab)
+axb.set_xscale("log"); axb.set_ylim(1.4, 5); axb.set_xlabel("Residents per inhabited 250 m cell (municipal mean)", fontsize=5.8)
+axb.set_ylabel("Width / estimate\n(older adults living alone)", fontsize=5.8)
+rho = spearmanr(mu.pop_per_cell, mu.old_ratio, nan_policy="omit")[0]
+axb.text(0.97, 0.95, f"Spearman ρ = {rho:.2f}", transform=axb.transAxes, ha="right", va="top", fontsize=5.5, color=INK)
+axb.legend(frameon=False, fontsize=5.0, loc="upper right", bbox_to_anchor=(1.0, 0.88), markerscale=2.5, handletextpad=0.2)
+axb.grid(color=GRID, lw=0.5); axb.set_axisbelow(True); axb.tick_params(labelsize=5.5)
+for sp in ("top", "right"): axb.spines[sp].set_visible(False)
+fig.text(0.56, 0.955, "B  Width is larger where residents are sparse", fontsize=6.8, fontweight="bold", color=INK)
+# C: distribution by municipality type, three target groups
+fig.text(0.56, 0.44, "C  Width / estimate by municipality type", fontsize=6.8, fontweight="bold", color=INK)
+for j, (k, title, lim) in enumerate([("child", "Preschool children\nmoved in <1 year", (5, 25)), ("adult", "Aged 40–74", (0.9, 1.6)),
+                                     ("old", "Aged ≥75 living alone", (1.5, 4.0))]):
+    ax = fig.add_axes([0.62 + j * 0.125, 0.10, 0.095, 0.27])
+    data = [mu.loc[mu["type"] == t, k + "_ratio"].dropna().values for t, _, _ in TY]
+    bp = ax.boxplot(data, widths=0.6, showfliers=False, patch_artist=True, medianprops=dict(color=INK, lw=0.8),
+                    whiskerprops=dict(lw=0.6, color=INK2), capprops=dict(lw=0.6, color=INK2), boxprops=dict(lw=0))
+    for patch, (_, _, col) in zip(bp["boxes"], TY): patch.set_facecolor(col); patch.set_alpha(0.85)
+    ax.set_ylim(*lim); ax.set_xticks([1, 2, 3]); ax.set_xticklabels(["W", "C", "T"], fontsize=5.5)
+    ax.set_title(title, fontsize=5.5, color=INK, pad=2); ax.tick_params(labelsize=5.2)
+    ax.grid(axis="y", color=GRID, lw=0.5); ax.set_axisbelow(True)
+    for sp in ("top", "right"): ax.spines[sp].set_visible(False)
+fig.text(0.62, 0.005, "W: wards; C: cities; T: towns and villages. Boxes: interquartile range;\nwhiskers: 1.5 × IQR. Source: 2020 Population Census of Japan (e-Stat);\nboundaries: National Land Numerical Information N03 (2026).",
+         fontsize=4.6, color=INK2, va="bottom")
+save(fig, "Figure4")
+print("Figure 4 written")
