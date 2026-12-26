@@ -1,7 +1,7 @@
 # English figures for the F1000Research article.
 # Usage: python3 code/05_figures.py (after scripts 00-04)
 # Inputs: data/derived/*.csv
-# Outputs: figures/Figure1-3 .png/.pdf (300 dpi). Font: Liberation Sans.
+# Outputs: figures/Figure1-4 .png/.pdf (300 dpi). Font: Liberation Sans.
 import os, numpy as np, pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -104,7 +104,7 @@ fig.text(0.005, 0.004, "Source: 2020 Population Census of Japan, 250 m grid stat
          fontsize=4.7, color=INK2, va="bottom", linespacing=1.35)
 save(fig, "Figure2")
 
-# ---------------------------------------------------------------- Figure 3: allocation simulation (synthetic)
+# ---------------------------------------------------------------- Figure 4: allocation simulation (synthetic)
 df = pd.read_csv(os.path.join(DER, "allocation_results.csv"))
 POL = [("perceived_need", "Perceived-need order (current practice)", AQUA),
        ("estimated_risk", "Estimated-risk order", ORANGE),
@@ -149,10 +149,10 @@ ax2.tick_params(labelsize=5.8)
 ax2.text(-0.3, 1.05, "B  Sensitivity to misperception", transform=ax2.transAxes, fontsize=6.8, fontweight="bold", color=INK)
 fig.text(0.01, 0.01, "Synthetic prefecture (1.32 million residents). Bars: mean of 5 replications; whiskers: min–max. Unobserved area factor = 20% of variance.",
          fontsize=5.0, color=INK2)
-save(fig, "Figure3")
+save(fig, "Figure4")
 print("figures written to", OUT)
 
-# ---------------------------------------------------------------- Figure 4: national identification widths by municipality
+# ---------------------------------------------------------------- Figure 3: national identification widths by municipality
 import geopandas as gpd
 from scipy.stats import spearmanr
 mu = pd.read_csv(os.path.join(DER, "national_identification_municipal.csv"), dtype={"muni_code": str})
@@ -215,5 +215,5 @@ for j, (k, title, lim) in enumerate([("child", "Preschool children\nmoved in <1 
     for sp in ("top", "right"): ax.spines[sp].set_visible(False)
 fig.text(0.62, 0.005, "W: wards; C: cities; T: towns and villages. Boxes: interquartile range;\nwhiskers: 1.5 × IQR. Source: 2020 Population Census of Japan (e-Stat);\nboundaries: National Land Numerical Information N03 (2026).",
          fontsize=4.6, color=INK2, va="bottom")
-save(fig, "Figure4")
-print("Figure 4 written")
+save(fig, "Figure3")
+print("Figure 3 written")
