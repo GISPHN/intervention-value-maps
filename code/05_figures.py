@@ -166,11 +166,21 @@ axm = fig.add_axes([0.0, 0.10, 0.52, 0.80])
 for d_, ax_ in ((main, axm),):
     d_.plot(ax=ax_, column="old_ratio", cmap=cmap, norm=norm, linewidth=0, edgecolor="none", missing_kwds={"color": "#efefef"})
 axm.set_xlim(128.5, 146.2); axm.set_ylim(30.0, 45.8); axm.set_aspect(1 / np.cos(np.deg2rad(37))); axm.set_axis_off(); axm.set_xlabel(''); axm.set_ylabel('')
-axo = fig.add_axes([0.02, 0.66, 0.17, 0.2])
-oki.plot(ax=axo, column="old_ratio", cmap=cmap, norm=norm, linewidth=0, edgecolor="none")
-axo.set_xlim(122.8, 131.4); axo.set_ylim(24.0, 28.0); axo.set_aspect(1 / np.cos(np.deg2rad(26))); axo.set_xticks([]); axo.set_yticks([]); axo.set_xlabel(''); axo.set_ylabel('')
-for sp in axo.spines.values(): sp.set_color(LGRAY); sp.set_linewidth(0.5)
-axo.text(0.03, 0.05, "Okinawa", transform=axo.transAxes, fontsize=4.8, color=INK2)
+def inset(rect, xlim, ylim, label, top=False):
+    ax_ = fig.add_axes(rect)
+    oki.plot(ax=ax_, column="old_ratio", cmap=cmap, norm=norm, linewidth=0.7, edgecolor="face")  # outline in fill colour so small islands stay visible
+    ax_.set_xlim(*xlim); ax_.set_ylim(*ylim); ax_.set_aspect(1 / np.cos(np.deg2rad(26)))
+    ax_.set_xticks([]); ax_.set_yticks([]); ax_.set_xlabel(""); ax_.set_ylabel("")
+    for sp in ax_.spines.values(): sp.set_color(LGRAY); sp.set_linewidth(0.5)
+    ax_.text(0.04 if not top else 0.5, 0.04 if not top else 0.97, label, transform=ax_.transAxes, fontsize=5.0, color=INK2,
+             ha="left" if not top else "center", va="bottom" if not top else "top")
+    return ax_
+# Okinawa (Okinawa Island, Miyako and Yaeyama) at a larger scale than the main map; Daito Islands in a small box
+axok = inset([0.005, 0.63, 0.32, 0.28], (122.85, 128.45), (23.95, 27.15), "")
+axok.text(0.03, 0.96, "Okinawa (enlarged)", transform=axok.transAxes, fontsize=5.0, color=INK2, va="top")
+for x_, y_, t_ in ((127.55, 26.75, "Okinawa I."), (125.3, 25.05, "Miyako"), (123.9, 24.75, "Yaeyama")):
+    axok.text(x_, y_, t_, fontsize=4.6, color=INK2, ha="right" if t_ == "Okinawa I." else "center", va="center" if t_ == "Okinawa I." else "bottom")
+inset([0.255, 0.645, 0.06, 0.10], (131.15, 131.38), (25.76, 26.08), "Daito Is.", top=True)
 lax = fig.add_axes([0.05, 0.05, 0.44, 0.03])
 for i, c in enumerate(ORANGES):
     lax.add_patch(plt.Rectangle((i, 0), 0.94, 1, color=c)); lax.text(i + 0.47, -0.45, ORL[i], ha="center", va="top", fontsize=4.8, color=INK2)
